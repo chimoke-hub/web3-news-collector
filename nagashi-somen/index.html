@@ -127,7 +127,7 @@ dialog b{color:#9a4a12}
   </ul>
   <h3>お楽しみ</h3>
   <ul>
-    <li><b>流れもの</b>：ときどき赤いお椀が流れてきます。タップでつかむと、コイン・無料の一束・ランクアップ・祭りのどれかがもらえ、図鑑に載ります。</li>
+    <li><b>流れもの</b>：赤いお椀が次々に流れてきます。タップでつかむと、コイン・無料の一束・ランクアップ・祭りのどれかがもらえ、図鑑に載ります。</li>
     <li><b>祭りタイム</b>：しばらくの間、通過報酬が3倍になります。</li>
     <li><b>お題</b>：水路の下の札が今の目標です。達成すると金色になるので、タップで受け取りましょう。</li>
     <li><b>景色</b>：ステージが進むと、部屋の季節や時間が変わります。</li>
@@ -170,7 +170,7 @@ const cost={
 const goal=s=>nice(1500*3.2**(Math.min(s,10)-1)*2**Math.max(0,s-10));
 
 /* ───────── 状態・保存 ───────── */
-const fresh=()=>({coins:240,total:0,stage:1,prog:0,slots:Array.from({length:SLOTS},(_,i)=>i%2?0:1),gates:2,level:1,adds:0,bought:0,rot:.1,speed:1,sound:true,t:Date.now(),finds:Array(12).fill(0),seals:0,fest:0,festMax:15,next:12,qn:0,q:null});
+const fresh=()=>({coins:240,total:0,stage:1,prog:0,slots:Array.from({length:SLOTS},(_,i)=>i%2?0:1),gates:2,level:1,adds:0,bought:0,rot:.1,speed:1,sound:true,t:Date.now(),finds:Array(12).fill(0),seals:0,fest:0,festMax:15,next:6,qn:0,q:null});
 let S=fresh(), paused=false, canSave=true, awayMsg='';
 function load(){
   let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){canSave=false}
@@ -181,7 +181,7 @@ function load(){
     slots:Array.isArray(d.slots)&&d.slots.length===SLOTS?d.slots.map(v=>i(v,0,MAXR,0)):f.slots,
     gates:i(d.gates,2,MAXG,2),level:i(d.level,1,400,1),adds:i(d.adds,0,5000,0),bought:i(d.bought,0,1e9,0),
     rot:n(d.rot,-1e6,1e6,0)%TAU,speed:d.speed===2?2:1,sound:d.sound!==false,t:n(d.t,0,1e15,Date.now()),
-    finds:Array.from({length:12},(_,k)=>i(Array.isArray(d.finds)?d.finds[k]:0,0,1e6,0)),seals:i(d.seals,0,1e6,0),fest:n(d.fest,0,60,0),festMax:n(d.festMax,1,60,15),next:n(d.next,0,90,12),qn:i(d.qn,0,1e9,0),
+    finds:Array.from({length:12},(_,k)=>i(Array.isArray(d.finds)?d.finds[k]:0,0,1e6,0)),seals:i(d.seals,0,1e6,0),fest:n(d.fest,0,60,0),festMax:n(d.festMax,1,60,15),next:n(d.next,0,16,6),qn:i(d.qn,0,1e9,0),
     q:d.q&&QUEST[d.q.k]?{k:d.q.k,n:i(d.q.n,1,1e300,1),p:i(d.q.p,0,1e300,0),w:i(d.q.w,1,1e300,50)}:null};
   if(!S.slots.some(Boolean))S.slots=f.slots;
 }
@@ -234,7 +234,7 @@ const BOWL_LIFE=20;
 function sendBowl(i){
   if(i===undefined){let x=Math.random()*KINDS.reduce((a,k)=>a+k.w,0);i=0;while((x-=KINDS[i].w)>0&&i<KINDS.length-1)i++}
   bowl={i,a:-.25,t:0};const b=$('bowl');b.hidden=false;b.setAttribute('aria-label','流れてきたお椀をつかむ');sfx('bowl')}
-function endBowl(){bowl=null;S.next=26+Math.random()*20;$('bowl').hidden=true}
+function endBowl(){bowl=null;S.next=8+Math.random()*8;$('bowl').hidden=true}
 function grab(){
   if(!bowl||paused)return;
   const{i}=bowl,k=KINDS[i],p=at(bowl.a,MID),s0=stars(S.finds[i]),first=!S.finds[i];
